@@ -27,7 +27,9 @@ Six stages, chained:
 
 **Encoding crashes.** Fixed and moved on. Not interesting.
 
-**Coverage gaps.** Scene detection missed segments in videos where the screen barely changed. The threshold floored at a fixed value and the gap-fill only triggered after a long interval, so slow chart adjustments on static screen recordings read as no change at all. I found this because two thin videos produced almost no segments, and had to recover them manually. Still on the fix list before any new source material gets processed.
+**Coverage gaps.** Scene detection missed segments in videos where the screen barely changed. The threshold floored at a fixed value and the gap-fill only triggered after a long interval, so slow chart adjustments on static screen recordings read as no change at all. I found this because two thin videos produced almost no segments, and had to recover them manually.
+
+Fixed since. A thin trendline drawn on a still chart scores about 0.0015 on the change measure, and the cutoff was 0.05, roughly 30 times too high. I directed three changes: lower the cutoff, scale the frame budget to video length instead of a fixed cap, and add a fallback so a fully static video still returns frames. Then I tested the old and new versions on a synthetic video with four known transitions. The old version caught one. The new version caught all four.
 
 **Optimizing a metric instead of the goal.** At one point the pipeline was tuned to produce more segments. More segments is not the objective; usable coverage is. Chasing the number produced fragmentation without adding information.
 
